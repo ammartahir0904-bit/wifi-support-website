@@ -1,4 +1,126 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Login - NetFix Pro</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css"><link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"></head>
-<body><div id="header-placeholder"></div><main><div class="login-container card" data-aos="fade-up"><h2>Sign In</h2><form class="login-form" onsubmit="event.preventDefault();handleLoginSubmit()"><label>Email</label><input type="email" id="loginEmail" required><label>Password</label><input type="password" id="loginPassword" required minlength="4"><div class="login-error" id="loginError"></div><button type="submit" class="btn btn-primary" style="width:100%">Sign In</button></form><p class="demo-note" style="margin-top:16px;">Demo: user@netfix.com / password123</p></div></main><div id="footer-placeholder"></div><div class="toast-container" id="toastContainer"></div><script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script><script src="assets/js/utils.js"></script><script src="assets/js/auth.js"></script><script>function handleLoginSubmit(){const e=document.getElementById('loginEmail').value.trim();const p=document.getElementById('loginPassword').value.trim();if(e==='user@netfix.com'&&p==='password123'){saveSession({email:e,name:'Demo User'});updateAuthButtons();showToast('Logged in!');window.location.href='index.html'}else{document.getElementById('loginError').textContent='Invalid credentials.'}}</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account | NetFix Pro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    .auth-page { display:flex; align-items:center; justify-content:center; min-height:calc(100vh - 200px); padding:2rem; }
+    .auth-card { width:100%; max-width:440px; background: rgba(21,26,40,0.95); backdrop-filter: blur(20px); border:1px solid rgba(255,255,255,0.08); border-radius:28px; padding:3rem 2.5rem; box-shadow:0 30px 60px rgba(0,0,0,0.6); position:relative; overflow:hidden; }
+    .auth-card::before { content:''; position:absolute; top:-30%; right:-30%; width:250px; height:250px; background:radial-gradient(circle, rgba(249,115,22,0.25) 0%, transparent 70%); border-radius:50%; z-index:0; }
+    .auth-card > * { position:relative; z-index:1; }
+    .auth-toggle { display:flex; margin-bottom:2.5rem; background:rgba(255,255,255,0.04); border-radius:40px; padding:4px; }
+    .auth-toggle button { flex:1; padding:0.8rem; background:transparent; border:none; color:var(--text-secondary); font-weight:600; font-size:0.95rem; border-radius:40px; cursor:pointer; transition:0.3s; }
+    .auth-toggle button.active { background:var(--accent); color:#fff; box-shadow:0 6px 18px rgba(249,115,22,0.4); }
+    .auth-form .input-field { margin-bottom:1.4rem; }
+    .auth-form input { width:100%; padding:0.9rem 1.2rem; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:14px; font-size:1rem; color:#fff; outline:none; transition:border 0.3s; font-family:inherit; }
+    .auth-form input:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(249,115,22,0.15); }
+    .auth-form .btn { width:100%; padding:0.95rem; font-size:1rem; margin-top:0.5rem; }
+    .error-msg { color:#ef4444; font-size:0.85rem; min-height:1.2rem; text-align:center; }
+    .demo-box { margin-top:1.8rem; font-size:0.85rem; color:var(--text-secondary); background:rgba(255,255,255,0.02); border-radius:20px; padding:0.8rem; text-align:center; }
+    @media (max-width:480px) { .auth-card { padding:2rem 1.5rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="logo" onclick="window.location='index.html'"><i class="fas fa-wifi"></i> NetFix<span style="color:var(--accent);">Pro</span></div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a id="navAuthBtn" class="auth-btn" onclick="handleAuthClick()">Sign In</a></li>
+      </ul>
+      <button class="hamburger" onclick="document.getElementById('mobileMenu').classList.toggle('open')"><span></span><span></span><span></span></button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="contact.html">Contact</a>
+      <a id="mobileAuthBtn" onclick="handleAuthClick()">Sign In</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="auth-page">
+      <div class="auth-card" data-aos="fade-up">
+        <div class="auth-toggle">
+          <button id="loginTab" class="active" onclick="switchMode('login')">Sign In</button>
+          <button id="signupTab" onclick="switchMode('signup')">Sign Up</button>
+        </div>
+        <form id="authForm" class="auth-form" action="/api/signup.php" method="POST">
+          <div class="input-field" id="nameField" style="display:none;">
+            <input type="text" name="name" placeholder="Full Name">
+          </div>
+          <div class="input-field">
+            <input type="email" name="email" placeholder="Email address" required>
+          </div>
+          <div class="input-field">
+            <input type="password" name="password" placeholder="Password" required minlength="4">
+          </div>
+          <div class="error-msg" id="authError"></div>
+          <button type="submit" class="btn btn-primary">Continue</button>
+        </form>
+        <div class="demo-box">
+          <i class="fas fa-info-circle"></i> Demo: <strong>user@netfix.com</strong> / <strong>password123</strong><br>
+          Admin: <strong>admin@netfixpro.pk</strong> / <strong>admin123</strong>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>© 2026 NetFix Pro — Premium WiFi Support. All rights reserved.</footer>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 800, once: true });
+
+    let mode = 'login';
+    const form = document.getElementById('authForm');
+    const nameField = document.getElementById('nameField');
+    const loginTab = document.getElementById('loginTab');
+    const signupTab = document.getElementById('signupTab');
+
+    function switchMode(m) {
+      mode = m;
+      loginTab.classList.toggle('active', m==='login');
+      signupTab.classList.toggle('active', m==='signup');
+      nameField.style.display = m==='signup' ? 'block' : 'none';
+      form.action = m==='login' ? '/api/login.php' : '/api/signup.php';
+      document.getElementById('authError').textContent = '';
+    }
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const payload = {};
+      formData.forEach((val, key) => { payload[key] = val; });
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.success) {
+          // Save session
+          const session = { id: data.user.id, name: data.user.name, email: data.user.email, role: data.user.role, loggedInAt: Date.now() };
+          localStorage.setItem('netfix_user', JSON.stringify(session));
+          window.location.href = 'index.html';
+        } else {
+          document.getElementById('authError').textContent = data.message;
+        }
+      } catch (err) {
+        document.getElementById('authError').textContent = 'Network error. Please try again.';
+      }
+    });
+
+    switchMode('login');
+  </script>
+</body>
+</html>

@@ -1,2 +1,30 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Admin Dashboard</title>
-<link rel="stylesheet" href="../assets/css/style.css"></head><body><div class="card" style="max-width:800px;margin:40px auto;"><h2>Admin Dashboard</h2><p>Logged in. (Backend data would be fetched here.)</p><button class="btn btn-primary" onclick="localStorage.removeItem('admin_token');window.location='login.html'">Logout</button></div></body></html>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Admin Panel | NetFix Pro</title><link rel="stylesheet" href="../assets/css/style.css"><style>
+.admin-container{max-width:1100px;margin:2rem auto}.dashboard-card{background:var(--card-bg);backdrop-filter:blur(12px);border:1px solid var(--card-border);border-radius:var(--radius-lg);padding:2rem;margin-bottom:2rem}table{width:100%;border-collapse:collapse;margin-top:1rem}th,td{padding:0.8rem;text-align:left;border-bottom:1px solid rgba(255,255,255,0.05)}th{color:var(--accent)}
+</style></head><body><div class="admin-container">
+<div class="dashboard-card"><div style="display:flex;justify-content:space-between"><h2>Admin Dashboard</h2><button class="btn btn-primary" onclick="logout()">Logout</button></div><p id="adminInfo"></p></div>
+<div class="dashboard-card"><h3>Users</h3><div id="usersTable"></div></div>
+<div class="dashboard-card"><h3>Bookings</h3><div id="bookingsTable"></div></div>
+</div><script>
+const admin = JSON.parse(localStorage.getItem('netfix_user'));
+if (!admin || admin.role !== 'admin') window.location.href = '../login.html';
+else {
+  document.getElementById('adminInfo').innerHTML = `Logged in as <strong>${admin.name}</strong>`;
+  loadData();
+}
+async function loadData(){
+  const [u,b] = await Promise.all([fetch('/api/admin/users.php'), fetch('/api/admin/bookings.php')]);
+  const users = await u.json(); const bookings = await b.json();
+  if(users.success){
+    let h='<table><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th></tr>';
+    users.users.forEach(u=>h+=`<tr><td>${u.id}</td><td>${u.name}</td><td>${u.email}</td><td>${u.role}</td></tr>`);
+    h+='</table>'; document.getElementById('usersTable').innerHTML=h;
+  }
+  if(bookings.success){
+    let h='<table><tr><th>ID</th><th>User</th><th>Service</th><th>Time</th><th>Status</th></tr>';
+    bookings.bookings.forEach(b=>h+=`<tr><td>${b.id}</td><td>${b.user_name}</td><td>${b.service}</td><td>${b.scheduled_time}</td><td>${b.status}</td></tr>`);
+    h+='</table>'; document.getElementById('bookingsTable').innerHTML=h;
+  }
+}
+function logout(){ localStorage.removeItem('netfix_user'); window.location.href = '../login.html'; }
+</script></body></html>
