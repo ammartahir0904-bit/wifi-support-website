@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services - NetFix Pro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div id="header-placeholder"></div>
+  <main>
+    <div class="services-header" data-aos="fade-up" style="text-align:center;margin-bottom:40px;">
+      <h2 style="font-size:2.5rem;">WiFi Support Services</h2>
+      <p style="color:var(--text-secondary);">Connect instantly via WhatsApp or schedule a Google Meet</p>
+    </div>
+    <div class="services-list">
+      <div class="service-card card" data-aos="fade-up"><i class="fas fa-tachometer-alt"></i><h3>Slow WiFi Fix</h3><p>Diagnose & fix speed issues.</p><div class="service-actions"><button class="btn btn-whatsapp" onclick="openWhatsApp('Slow WiFi')"><i class="fab fa-whatsapp"></i></button><button class="btn btn-meet" onclick="checkAvailabilityAndAct('Slow WiFi')"><i class="fas fa-video"></i> Meet</button></div></div>
+      <div class="service-card card" data-aos="fade-up"><i class="fas fa-network-wired"></i><h3>Router Setup</h3><p>New router configuration.</p><div class="service-actions"><button class="btn btn-whatsapp" onclick="openWhatsApp('Router')"><i class="fab fa-whatsapp"></i></button><button class="btn btn-meet" onclick="checkAvailabilityAndAct('Router')"><i class="fas fa-video"></i> Meet</button></div></div>
+      <div class="service-card card" data-aos="fade-up"><i class="fas fa-home"></i><h3>Mesh WiFi</h3><p>Whole-home coverage.</p><div class="service-actions"><button class="btn btn-whatsapp" onclick="openWhatsApp('Mesh')"><i class="fab fa-whatsapp"></i></button><button class="btn btn-meet" onclick="checkAvailabilityAndAct('Mesh')"><i class="fas fa-video"></i> Meet</button></div></div>
+      <div class="service-card card" data-aos="fade-up"><i class="fas fa-lock"></i><h3>Security Audit</h3><p>Network protection.</p><div class="service-actions"><button class="btn btn-whatsapp" onclick="openWhatsApp('Security')"><i class="fab fa-whatsapp"></i></button><button class="btn btn-meet" onclick="checkAvailabilityAndAct('Security')"><i class="fas fa-video"></i> Meet</button></div></div>
+      <div class="service-card card" data-aos="fade-up"><i class="fas fa-mobile-alt"></i><h3>Device Help</h3><p>Connect any device.</p><div class="service-actions"><button class="btn btn-whatsapp" onclick="openWhatsApp('Device')"><i class="fab fa-whatsapp"></i></button><button class="btn btn-meet" onclick="checkAvailabilityAndAct('Device')"><i class="fas fa-video"></i> Meet</button></div></div>
+      <div class="service-card card" data-aos="fade-up"><i class="fas fa-building"></i><h3>Business WiFi</h3><p>Office networks.</p><div class="service-actions"><button class="btn btn-whatsapp" onclick="openWhatsApp('Business')"><i class="fab fa-whatsapp"></i></button><button class="btn btn-meet" onclick="checkAvailabilityAndAct('Business')"><i class="fas fa-video"></i> Meet</button></div></div>
+    </div>
+    <div class="comm-highlight card" data-aos="fade-up" style="margin-top:56px;">
+      <h3>Instant Help</h3>
+      <div class="btn-row" style="margin-top:24px;display:flex;gap:16px;justify-content:center;">
+        <button class="btn btn-whatsapp" onclick="openWhatsApp('Urgent')"><i class="fab fa-whatsapp"></i> WhatsApp Chat</button>
+        <button class="btn btn-meet" onclick="checkAvailabilityAndAct('Urgent')"><i class="fas fa-video"></i> Google Meet</button>
+      </div>
+    </div>
+  </main>
+  <div id="footer-placeholder"></div>
+  <!-- Meet Schedule Modal -->
+  <div class="modal-overlay hidden" id="meetScheduleModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeMeetModal()">&times;</button>
+      <h3>Schedule a Google Meet</h3>
+      <p id="meetModalMsg" style="color:var(--text-secondary);">Technician is not available right now. Choose a time slot:</p>
+      <div id="slotContainer" class="slot-grid"></div>
+      <button id="scheduleConfirmBtn" class="btn btn-primary" style="display:none;margin-top:16px;" onclick="confirmSchedule()">Confirm Schedule</button>
+      <div id="scheduleConfirmation" style="display:none;margin-top:16px;">
+        <p style="color:var(--accent);">✅ Scheduled! Send yourself a reminder:</p>
+        <button class="btn btn-whatsapp" id="sendReminderBtn" style="margin-top:8px;"><i class="fab fa-whatsapp"></i> Send Reminder</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/meet.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+function showToast(msg){const c=document.getElementById('toastContainer');const t=document.createElement('div');t.className='toast';t.textContent=msg;c.appendChild(t);setTimeout(()=>{t.style.opacity='0';setTimeout(()=>t.remove(),300)},3500)}
+function loadPartial(id,url){fetch(url).then(r=>r.text()).then(h=>document.getElementById(id).innerHTML=h)}
+function getApiBase(){return '/api'}
+function openWhatsApp(context){const phone='923001234567';const msg=encodeURIComponent('Hi NetFix Pro, I need help with: '+context);const url='https://wa.me/'+phone+'?text='+msg;const w=window.open(url,'_blank');if(!w)showToast('Popup blocked. Please allow popups.')}
